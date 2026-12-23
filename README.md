@@ -21,17 +21,16 @@ neither requires a learned probe or a held-out fit.
 
 ## What is measured
 
-A frozen measurement object, released whole:
+The released measurements:
 
 - **22 ROME cells** across 7 architecture families spanning 1B to 20B, and **65,868 merge
   observations**.
-- Ordering **Spearman(gain, constructive fraction) = −0.82**, against a frozen directional
-  bound of ≤ −0.7; family-clustered 95% CI **[−0.88, −0.51]**.
+- Ordering **Spearman(gain, constructive fraction) = −0.82**, against a bound of ≤ −0.7 set before the runs; family-clustered 95% CI **[−0.88, −0.51]**.
 - Gain cut at **8**, splitting the map into **13 high-gain** and **9 low-gain** cells.
 - Constructive merges dominate the low-gain regime: Qwen2.5-14B reaches a constructive
   fraction of **81–88%**.
 - Constructive cross-talk survives matching on solo installation and residual magnitude at
-  Mistral-Nemo-12B, and reappears at a **held-out Llama-2-13B cell** outside the n=22 freeze.
+  Mistral-Nemo-12B, and reappears at a **held-out Llama-2-13B cell** outside the 22 cells.
 - Per-cell geometry-valid windows ship in the archive: **g ≤ 5** at the reference cell, and
   larger at six further qualifying cells.
 - Geometry-ordered selection at a 25% budget avoids **+0.647** member-target logits of drop
@@ -57,7 +56,7 @@ served from their original sources rather than redistributed here.
 ## Scope of the claims
 
 Stated once, so the measurements above can be read at face value. The two-regime law is
-established on the frozen 22-cell object; the geometry-valid group size is a per-cell window
+established on these 22 cells; the geometry-valid group size is a per-cell window
 and the reference cell's `g ≤ 5` is not a map-wide constant. Gain is a rank-level screen
 rather than a carrier of the effect. The admission benefit is a member-target quantity under
 fixed composition; the prospective run supports the primary geometry comparisons, and its
@@ -68,4 +67,4 @@ utility-matched gate reads Mixed.
 Concept DOI (unchanged; v1.0.0, 2026-07-17): <https://doi.org/10.5281/zenodo.21405273>
 
 - Code: MIT
-- Result arrays and frozen protocol documents: CC BY 4.0
+- Result arrays: CC BY 4.0

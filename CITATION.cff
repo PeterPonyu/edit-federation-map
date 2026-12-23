@@ -23,5 +23,5 @@ keywords:
   - rank-one weight updates
   - weight-space interference
   - large language models
-notes: "Source code is released under MIT. Result arrays (results/) and pre-registration documents (prereg/) are released under CC BY 4.0. Model checkpoints and the CounterFact/zsRE datasets are third-party resources served from their original sources."
+notes: "Source code is released under MIT. Result arrays (results/) are released under CC BY 4.0. Model checkpoints and the CounterFact/zsRE datasets are third-party resources served from their original sources."
 date-released: 2026-07-17
