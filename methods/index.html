@@ -5,17 +5,17 @@
 <script src="../theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protocol · Edit federation map</title>
-<meta name="description" content="How to rebuild every number of the edit federation map from the public source and the numerical archive, on a CPU.">
+<meta name="description" content="Measurement protocol, files, software and reproduction of the edit federation map.">
 <link rel="canonical" href="https://peterponyu.github.io/edit-federation-map/methods/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Edit federation map">
 <meta property="og:title" content="Edit federation map: protocol">
-<meta property="og:description" content="How to rebuild every number of the edit federation map from the public source and the numerical archive, on a CPU.">
+<meta property="og:description" content="Measurement protocol, files, software and reproduction of the edit federation map.">
 <meta property="og:url" content="https://peterponyu.github.io/edit-federation-map/methods/">
 <meta property="og:image" content="https://peterponyu.github.io/edit-federation-map/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A chart of 22 model layers by group size, blue where geometry predicts the damage and magenta where it points the other way.">
+<meta property="og:image:alt" content="Chart of 22 model layers by group size, blue for positive and magenta for negative correlations.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b151b" media="(prefers-color-scheme: dark)">
@@ -34,17 +34,17 @@
 <main id="main">
 <div class="head">
   <h1>Protocol</h1>
-  <p>The GitHub repository and the Zenodo archive have the same layout: experiment code, edit vectors, operating curves of every cell, and the R scripts for the plots. Model checkpoints and the CounterFact and zsRE fact files belong to others and are not passed on. Llama-2-13B is an addendum and not one of the <i>n</i> = 22 cells.</p>
+  <p>The GitHub repository and the Zenodo archive have the same layout: experiment code, edit vectors, operating curves of every cell, and the R scripts for the plots. Model checkpoints and the CounterFact and zsRE fact files are available from their original sources.</p>
 </div>
 <div class="prose">
-<section aria-labelledby="m1"><h2 id="m1">Where the files are</h2>
+<section aria-labelledby="m1"><h2 id="m1">Files</h2>
   <dl class="facts"><div><dt>Source</dt><dd><a href="https://github.com/PeterPonyu/edit-federation-map">github.com/PeterPonyu/edit-federation-map</a></dd></div><div><dt>Archive</dt><dd><a href="https://doi.org/10.5281/zenodo.21405273">10.5281/zenodo.21405273</a>, concept record, v1.0.0, 2026-07-17</dd></div></dl>
   <dl class="facts tree"><div><dt>code/</dt><dd>experiments and analysis (MIT)</dd></div><div><dt>results/</dt><dd>merge arrays and operating tables (CC BY 4.0)</dd></div><div><dt>figures/</dt><dd>R scripts that rebuild the public plots</dd></div></dl>
-  <p>The protocols that were fixed before the runs are in the same archive under CC BY 4.0. The concept DOI is unchanged.</p></section>
-<section aria-labelledby="m4"><h2 id="m4">Software behind the numbers</h2>
+  <p>The preregistered protocols are in the same archive (CC BY 4.0).</p></section>
+<section aria-labelledby="m4"><h2 id="m4">Software</h2>
   <p>Python 3.13.7, numpy 2.2.6, scipy 1.16.2, torch 2.12.1 (CUDA 13.0) and transformers 5.12.1. The plots also need R with jsonlite, ggplot2 and tikzDevice.</p></section>
-<section aria-labelledby="m3"><h2 id="m3">Rebuild the tables</h2>
-  <p>Start in the root of the archive and make the result arrays visible to the analysis scripts. Then rebuild the operating map, the signed analysis, the cross-term alignment, the span at matched dose, the gain screen with its holdout, and the admission benefit. One stored merge bundle can be scored again by pointing the measurement at the arrays of that cell.</p>
+<section aria-labelledby="m3"><h2 id="m3">Reproduction</h2>
+  <p>From the root of the archive, link the result arrays to the analysis scripts. Then rebuild the operating map, the signed analysis, the cross-term alignment, the span at matched dose, the gain screen with its holdout, and the admission benefit.</p>
   <pre tabindex="0" aria-label="Commands"><code>ln -s ../results code/results
 cd code
 python3 experiments/rg_map_evidence_consolidate.py
@@ -57,16 +57,16 @@ python3 experiments/rg_admission_benefit.py
 cd ../figures
 Rscript make_figures.R
 make</code></pre></section>
-<section aria-labelledby="m2"><h2 id="m2">Two phases</h2>
-  <p>Each ROME cell comes from a measurement in two phases:</p>
+<section aria-labelledby="m2"><h2 id="m2">Measurement</h2>
+  <p>Each ROME cell is measured in two phases:</p>
   <ol><li>Install the edits and write the keys, values and residuals of each edit and a table of its geometry in closed form.</li><li>Merge groups of <i>g</i> = 2, 3, 5, 10, 20, 50 and 100 edits and write the merge arrays and a table of the operating curve. A pair of group size and seed qualifies when the damage is not negligible, the argmax is not saturated, a coherence check passes and partial <i>ρ</i> ≥ 0.15.</li></ol>
   <p>A version for other editors covers MEMIT and AlphaEdit; ROME is the anchor for equivalence at fp64. The drivers expect a local model folder and local fact files. All analysis scripts below run on a CPU and read the stored arrays.</p></section>
-<section aria-labelledby="m5"><h2 id="m5">What the tables hold</h2>
-  <ul><li>The operating map of 22 cells (65,868 merges).</li><li>The gain screen and its ordering: Spearman −0.82 as point estimate, with a bound of ≤ −0.7 set before the runs.</li><li>The signs in the constructive regime (14B: share below zero 81–88 %).</li><li>Admission ordered by geometry against admission by magnitude alone. The high-gain benefit of +0.647 is a member-target quantity under fixed composition.</li><li>The span of the response at matched dose.</li></ul>
-  <p>The Phi-3.5 rows use a corrected tokenizer mapping (2026-07-30). The earlier rows are kept beside them.</p></section>
-<section aria-labelledby="m6"><h2 id="m6">How far the claims reach</h2>
-  <p>Gain works as a screen by rank: it orders the two regimes, and geometry carries the size of the cross-term within a regime. The group size up to which geometry holds is a window of each cell: <i>g</i> ≤ 5 at the reference cell, wider at six further cells that qualify. All windows are in the archive.</p>
-  <p>The admission benefit of +0.647 is measured in retrospect under fixed composition. The prospective run, in which the groups were formed by the rule, supports the primary geometry comparisons in all three seeds; its comparison at matched utility reads “Mixed”.</p></section>
+<section aria-labelledby="m5"><h2 id="m5">Tables</h2>
+  <ul><li>The operating map of 22 cells (65,868 merges).</li><li>The gain screen and its ordering: Spearman −0.82 (point estimate; preregistered bound ≤ −0.7).</li><li>The signs in the constructive regime (14B: share below zero 81–88 %).</li><li>Admission ordered by geometry against admission by magnitude alone. The high-gain benefit of +0.647 is a member-target quantity under fixed composition.</li><li>The span of the response at matched dose.</li></ul>
+  <p>The Phi-3.5 rows use the corrected tokenizer mapping of 2026-07-30; the earlier rows are included.</p></section>
+<section aria-labelledby="m6"><h2 id="m6">Interpretation</h2>
+  <p>Gain ranks the cells by regime, and geometry carries the size of the cross-term within a regime. The range of group sizes in which geometry is informative is specific to each cell: <i>g</i> ≤ 5 at the reference cell, wider at six further qualifying cells.</p>
+  <p>The admission benefit of +0.647 is retrospective, under fixed composition. A prospective run with groups formed by the rule supports the primary geometry comparisons in all three seeds; the comparison at matched utility is mixed.</p></section>
 </div>
 </main>
 <footer class="foot"><p><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://github.com/PeterPonyu/edit-federation-map">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.21405273">Archive on Zenodo</a><a href="https://github.com/PeterPonyu/edit-federation-map/tree/site-2026-12">Earlier version of this site</a></p></footer>

@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://peterponyu.github.io/edit-federation-map/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A chart of 22 model layers by group size, blue where geometry predicts the damage and magenta where it points the other way.">
+<meta property="og:image:alt" content="Chart of 22 model layers by group size, blue for positive and magenta for negative correlations.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b151b" media="(prefers-color-scheme: dark)">
@@ -35,45 +35,45 @@
 <main id="main">
 <div class="head two">
   <div><h1>Measurements</h1>
-  <p>Five plots of the cells on the chart, and the table with all its values: 22 cells, 330 subcells, 65,868 merges. Llama-2-13B is an addendum and not one of the <i>n</i> = 22 cells. The raw arrays are in the <a href="https://doi.org/10.5281/zenodo.21405273">archive</a>.</p></div>
+  <p>Plots and table of all values: 22 cells, 330 subcells, 65,868 merges. The raw arrays are in the <a href="https://doi.org/10.5281/zenodo.21405273">archive</a>, with Llama-2-13B as an addendum to the 22 cells.</p></div>
   <div>  <div class="set"><label for="cell">Follow one cell through the plots</label><select id="cell"><option value="">All cells</option><option value="0">Llama-3.2-1B, layer 8</option><option value="1">Qwen2.5-3B, layer 18</option><option value="2">Llama-3.2-3B, layer 21</option><option value="3">Llama-3.2-1B, layer 14</option><option value="4">Mistral-7B-v0.3, layer 24</option><option value="5">Qwen2.5-1.5B, layer 14</option><option value="6">Llama-3.2-1B, layer 12</option><option value="7">Llama-3.1-8B, layer 24</option><option value="8">gemma-2-2b, layer 13</option><option value="9">Phi-3.5-mini, layer 16</option><option value="10">gemma-2-9b, layer 31</option><option value="11">gemma-2-2b, layer 19</option><option value="12">Mistral-Nemo-Base-2407, layer 30</option><option value="13">Phi-3.5-mini, layer 24</option><option value="14">Qwen2.5-3B, layer 27</option><option value="15">Qwen2.5-7B, layer 21</option><option value="16">gpt2-xl, layer 24</option><option value="17">Qwen2.5-1.5B, layer 21</option><option value="18">Qwen2.5-14B, layer 36</option><option value="19">Qwen2.5-1.5B, layer 24</option><option value="20">gpt2-xl, layer 36</option><option value="21">gpt-neox-20b, layer 33</option></select></div>
-  <p class="legend"><span><svg viewBox="0 0 34 14" aria-hidden="true"><g class="line hi"><path class="path" d="M0 7h34"/><circle class="dot" cx="17" cy="7" r="3.4"/></g></svg>gain 8 and above</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><g class="line lo"><path class="path" d="M0 7h34"/><circle class="dot" cx="17" cy="7" r="3.4"/></g></svg>gain below 8</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><g class="line lo old"><path class="path" d="M0 7h34"/></g></svg>Phi-3.5 before the correction of 2026-07-30</span></p></div>
+  <p class="legend"><span><svg viewBox="0 0 34 14" aria-hidden="true"><g class="line hi"><path class="path" d="M0 7h34"/><circle class="dot" cx="17" cy="7" r="3.4"/></g></svg>gain 8 and above</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><g class="line lo"><path class="path" d="M0 7h34"/><circle class="dot" cx="17" cy="7" r="3.4"/></g></svg>gain below 8</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><g class="line lo old"><path class="path" d="M0 7h34"/></g></svg>Phi-3.5 with the earlier tokenizer mapping</span></p></div>
 </div>
 <div class="plots">
   <figure class="gain" id="gain">
     <h2>Gain and the share of drops below zero</h2>
     <div class="plot" data-plot="gain" role="img" aria-label="Gain and the share of drops below zero. The values of the cells are in the table below."></div>
     <noscript><img src="../figures/gain-vs-constructive.png" alt="Gain and the share of drops below zero" width="808" loading="lazy"></noscript>
-    <figcaption>Each point is one ROME cell: its perturbation gain (median |drop| / dose, log axis) against the share of merges whose logit drop is negative. The cut at gain = 8 separates the destructive from the constructive cloud. <span>Data: gain-law table in the archive. <a href="../figures/gain-vs-constructive.png">First published plot</a></span></figcaption>
+    <figcaption>Each point is one ROME cell: its perturbation gain (median |drop| / dose, log axis) against the share of merges whose logit drop is negative. The threshold of gain = 8 separates the destructive from the constructive cells. <span>Data: gain-law table in the archive. <a href="../figures/gain-vs-constructive.png">Original figure</a></span></figcaption>
   </figure>
   <figure class="cross" id="cross">
     <h2>Cross-talk and merge size</h2>
     <div class="plot" data-plot="cross" role="img" aria-label="Cross-talk and merge size. The values of the cells are in the table below."></div>
     <noscript><img src="../figures/crosstalk-by-g.png" alt="Cross-talk and merge size" width="808" loading="lazy"></noscript>
-    <figcaption>Spearman correlation between the projected cross-term and the observed drop, by group size <i>g</i>. High-gain cells stay positive at small <i>g</i>; the low-gain deep cells Qwen2.5-14B L36 and gpt2-xl L36 sit below zero. <span>Data: cross-term alignment table in the archive. <a href="../figures/crosstalk-by-g.png">First published plot</a></span></figcaption>
+    <figcaption>Spearman correlation between the projected cross-term and the observed drop, by group size <i>g</i>. High-gain cells stay positive at small <i>g</i>; the low-gain deep cells Qwen2.5-14B L36 and gpt2-xl L36 sit below zero. <span>Data: cross-term alignment table in the archive. <a href="../figures/crosstalk-by-g.png">Original figure</a></span></figcaption>
   </figure>
   <figure class="dose" id="dose">
     <h2>Dose response by group size</h2>
     <div class="plot" data-plot="dose" role="img" aria-label="Dose response by group size. The values of the cells are in the table below."></div>
     <noscript><img src="../figures/dose-response.png" alt="Dose response by group size" width="808" loading="lazy"></noscript>
-    <figcaption>Median |drop| per edit against <i>g</i>. High-gain cells stay loud; low-gain cells stay quiet even as the groups grow. <span>Data: operating-map table in the archive. <a href="../figures/dose-response.png">First published plot</a></span></figcaption>
+    <figcaption>Median |drop| per edit against <i>g</i>. High-gain cells respond strongly; low-gain cells respond weakly, also in larger groups. <span>Data: operating-map table in the archive. <a href="../figures/dose-response.png">Original figure</a></span></figcaption>
   </figure>
   <figure class="admit" id="admit">
-    <h2>Damage avoided by choosing the edits</h2>
-    <div class="plot" data-plot="admit" role="img" aria-label="Damage avoided by choosing the edits. The values of the cells are in the table below."></div>
-    <noscript><img src="../figures/geometry-admission.png" alt="Damage avoided by choosing the edits" width="808" loading="lazy"></noscript>
-    <figcaption>Mean logits of damage avoided per admitted edit when the cheapest 25 % or 50 % of the pairs are kept, ordered by key geometry or by magnitude alone; the circles are the three seeds of the first. The high-gain benefit of +0.647 is measured in retrospect, as a member-target quantity under fixed composition. <span>Data: admission-benefit table in the archive. <a href="../figures/geometry-admission.png">First published plot</a></span></figcaption>
+    <h2>Damage avoided by selecting edits</h2>
+    <div class="plot" data-plot="admit" role="img" aria-label="Damage avoided by selecting edits. The values of the cells are in the table below."></div>
+    <noscript><img src="../figures/geometry-admission.png" alt="Damage avoided by selecting edits" width="808" loading="lazy"></noscript>
+    <figcaption>Mean logits of damage avoided per admitted edit when the cheapest 25 % or 50 % of the pairs are kept, ordered by key geometry or by magnitude alone; the circles are the three seeds of the first. High-gain benefit: +0.647 (retrospective, member-target quantity, fixed composition). <span>Data: admission-benefit table in the archive. <a href="../figures/geometry-admission.png">Original figure</a></span></figcaption>
   </figure>
   <figure class="partial" id="partial">
     <h2>Partial geometry correlation</h2>
     <div class="plot" data-plot="partial" role="img" aria-label="Partial geometry correlation. The values of the cells are in the table below."></div>
     <noscript><img src="../figures/operating-gate.png" alt="Partial geometry correlation" width="808" loading="lazy"></noscript>
-    <figcaption>Partial <i>ρ</i>(I<sub>cos</sub>, drop | I<sub>mag</sub>) by <i>g</i>, one panel for each regime; the shade spans the seeds. The horizontal line is the floor of +0.15, registered before the runs. Saturated cells are hollow. The two Phi-3.5 lines show the corrected values of the table, which go up to <i>g</i> = 10. Each cell has its own window in which geometry holds: <i>g</i> ≤ 5 at the reference cell, wider at six further cells that qualify. <span>Data: operating-map table in the archive. <a href="../figures/operating-gate.png">First published plot</a></span></figcaption>
+    <figcaption>Partial <i>ρ</i>(I<sub>cos</sub>, drop | I<sub>mag</sub>) by <i>g</i>, one panel for each regime; the shade spans the seeds. Horizontal line: preregistered threshold of +0.15. Hollow: saturated cells. The Phi-3.5 lines show the values of the table, up to <i>g</i> = 10. The range of <i>g</i> in which geometry is informative is specific to each cell: <i>g</i> ≤ 5 at the reference cell, wider at six further qualifying cells. <span>Data: operating-map table in the archive. <a href="../figures/operating-gate.png">Original figure</a></span></figcaption>
   </figure>
 </div>
 <section class="values" aria-labelledby="h-val">
   <h2 id="h-val">Values of the 22 cells</h2>
-  <p>Gain and the share of drops below zero belong to the cell. The columns of partial <i>ρ</i> are means of three seeds at that <i>g</i>. High and low gain are divided at gain = 8.</p>
+  <p>Gain and the share of drops below zero refer to the cell; partial <i>ρ</i> is the mean of three seeds at each <i>g</i>. High and low gain are separated at gain = 8.</p>
   <div class="scroll" tabindex="0" role="region" aria-labelledby="h-val"><table class="plain">
     <thead><tr><th scope="col">Model</th><th scope="col">Layer</th><th scope="col">Gain</th><th scope="col">Share &lt; 0</th><th scope="col">Regime</th><th scope="col"><i>ρ</i>, <i>g</i> = 2</th><th scope="col"><i>ρ</i>, <i>g</i> = 3</th><th scope="col"><i>ρ</i>, <i>g</i> = 5</th><th scope="col"><i>ρ</i>, <i>g</i> = 10</th></tr></thead>
     <tbody>

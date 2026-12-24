@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <script src="theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edit federation map: where do knowledge edits collide?</title>
-<meta name="description" content="Merge several edits to a language model and one fact can move another. A chart of 22 model layers shows where the angle between the edits predicts it.">
+<title>Interference between merged knowledge edits · Edit federation map</title>
+<meta name="description" content="When several knowledge edits to a language model are merged, one edit can change the facts of the others. The map covers 22 model layers and the angle between edits as predictor.">
 <link rel="canonical" href="https://peterponyu.github.io/edit-federation-map/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Edit federation map">
-<meta property="og:title" content="Where do knowledge edits collide?">
-<meta property="og:description" content="Merge several edits to a language model and one fact can move another. A chart of 22 model layers shows where the angle between the edits predicts it.">
+<meta property="og:title" content="Interference between merged knowledge edits">
+<meta property="og:description" content="When several knowledge edits to a language model are merged, one edit can change the facts of the others. The map covers 22 model layers and the angle between edits as predictor.">
 <meta property="og:url" content="https://peterponyu.github.io/edit-federation-map/">
 <meta property="og:image" content="https://peterponyu.github.io/edit-federation-map/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A chart of 22 model layers by group size, blue where geometry predicts the damage and magenta where it points the other way.">
+<meta property="og:image:alt" content="Chart of 22 model layers by group size, blue for positive and magenta for negative correlations.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b151b" media="(prefers-color-scheme: dark)">
@@ -36,12 +36,12 @@
 <main id="main">
 <section class="chart" aria-labelledby="map-title">
   <div class="side">
-    <h1 id="map-title">Where do knowledge edits collide?</h1>
-    <p>A locate-then-edit method such as ROME changes one fact in a language model by adding a rank-one matrix to one layer. When several such edits are merged by plain addition, one fact can move another.</p>
-    <p id="map-note">This chart covers 22 cells, each one layer of one model, from 7 model families. Each number is a rank correlation <i>ρ</i>: how well the angle between two edits predicts the damage. It rests on 65,868 merges.</p>
+    <h1 id="map-title">Interference between merged knowledge edits</h1>
+    <p>A locate-then-edit method such as ROME changes one fact in a language model by adding a rank-one matrix to one layer. When several such edits are merged by addition, one edit can change the facts of the others.</p>
+    <p id="map-note">The map covers 22 cells from 7 model families; a cell is one layer of one model. Each value is a rank correlation <i>ρ</i> between the similarity of two edit keys and the drop of the target logit, from 65,868 merges in total.</p>
     <div class="set"><label for="order">Order of the rows</label><select id="order"><option value="gain">Gain</option><option value="name">Model</option><option value="frac">Share of drops below zero</option><option value="2">Two edits merged</option><option value="3">Three edits merged</option><option value="5">Five edits merged</option><option value="10">Ten edits merged</option></select></div>
     <p><button type="button" class="link" id="plain">Show plain numbers without colours</button></p>
-    <div class="reading" id="reading" aria-live="polite"><p class="at">Qwen2.5-14B, layer 36, 2 edits merged</p><p class="rho n3"><i>ρ</i> = −0.458</p><p>Below zero: here closer keys go with smaller drops, so the angle points the other way.</p></div>
+    <div class="reading" id="reading" aria-live="polite"><p class="at">Qwen2.5-14B, layer 36, 2 edits merged</p><p class="rho n3"><i>ρ</i> = −0.458</p><p>Negative: closer keys go with smaller drops.</p></div>
   </div>
   <figure>
     <div class="sheet"><table id="map" role="grid" aria-labelledby="map-title" aria-describedby="map-note">
@@ -77,18 +77,18 @@
     </tbody>
   </table></div>
     <figcaption>
-      <span class="key" role="img" aria-label="Colours: magenta below zero, white from 0 to 0.15, blue from 0.15 upwards, darker the further from zero."><i class="n3"></i><i class="n2"></i><i class="n1"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><b style="left:0;width:28.57%">points the other way</b><b style="left:28.57%;width:28.57%">says little</b><b style="left:57.14%;width:42.86%">predicts the damage</b><s style="left:14.29%">−0.30</s><s style="left:28.57%">−0.15</s><s style="left:42.86%">0</s><s style="left:57.14%">0.15</s><s style="left:71.43%">0.30</s><s style="left:85.71%">0.45</s></span>
-      Partial Spearman correlation between the cosine of the keys and the drop, given the magnitude; mean of three seeds. <span class="tone">Blue starts at 0.15, the floor registered before the runs; the heavy line follows it.</span>
+      <span class="key" role="img" aria-label="Colours: magenta below zero, white from 0 to 0.15, blue from 0.15 upwards, darker the further from zero."><i class="n3"></i><i class="n2"></i><i class="n1"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><b style="left:0;width:28.57%">negative</b><b style="left:28.57%;width:28.57%">below threshold</b><b style="left:57.14%;width:42.86%">positive</b><s style="left:14.29%">−0.30</s><s style="left:28.57%">−0.15</s><s style="left:42.86%">0</s><s style="left:57.14%">0.15</s><s style="left:71.43%">0.30</s><s style="left:85.71%">0.45</s></span>
+      Partial Spearman correlation between the cosine of the keys and the drop, given the magnitude; mean of three seeds. <span class="tone">Blue starts at the preregistered threshold of 0.15; the heavy line follows it.</span>
     </figcaption>
   </figure>
 </section>
 
 <section class="regimes" aria-labelledby="h-reg">
-  <h2 id="h-reg">Gain tells the two regimes apart</h2>
+  <h2 id="h-reg">Two regimes by perturbation gain</h2>
   <div class="three">
-    <div class="hi"><h3>Gain 8 and above</h3><p>13 cells. Interference is mostly destructive, and geometry stays informative for small groups of 2, 3 or 5 edits. Each cell has its own window of group sizes in which geometry holds: <i>g</i> ≤ 5 at the reference cell, wider at six further cells that qualify. The windows are in the archive.</p></div>
-    <div class="lo"><h3>Gain below 8</h3><p>9 cells, typically deeper layers. Merges that help become common: in Qwen2.5-14B, 81–88 % of the drops are negative. Geometry keeps tracking the size of the cross-term across the crossover, and gain does the screening: it ranks which regime a layer sits in.</p></div>
-    <div><h3>The order holds across the chart</h3><p>Over the 22 cells, Spearman(gain, share of drops below zero) = −0.82. That is the point estimate; the bound set before the runs was ≤ −0.7. At matched dose the response still spans 760× between the loudest and the quietest cell. Llama-2-13B is an addendum and not one of the <i>n</i> = 22 cells.</p></div>
+    <div class="hi"><h3>Gain 8 and above</h3><p>13 cells. Interference is mostly destructive, and key geometry is informative for small groups of 2, 3 or 5 edits. The range of group sizes is specific to each cell: <i>g</i> ≤ 5 at the reference cell, wider at six further qualifying cells (tables in the archive).</p></div>
+    <div class="lo"><h3>Gain below 8</h3><p>9 cells, typically deeper layers. Constructive merges are common: in Qwen2.5-14B, 81–88 % of the drops are negative. Geometry tracks the size of the cross-term in both regimes, and gain ranks the layers by regime.</p></div>
+    <div><h3>Order across all cells</h3><p>Over the 22 cells, Spearman(gain, share of drops below zero) = −0.82 (point estimate; preregistered bound ≤ −0.7). At matched dose, the response spans a factor of 760 between the strongest and the weakest cell.</p></div>
   </div>
 </section>
 
@@ -102,21 +102,21 @@
       <circle class="grab" id="grab" cx="320.6" cy="100.6" r="26" tabindex="0" role="slider" aria-label="Angle between the keys" aria-valuemin="0" aria-valuemax="180" aria-valuenow="35" aria-valuetext="35 degrees"/>
     </svg></figure>
   <div>
-    <h2 id="h-keys">Two edits collide when their keys align</h2>
-    <p>An edit inserts a key–value pair (<i>k</i>, <i>v</i>): it adds the matrix <i>v k</i><sup>T</sup> to the layer. A second fact with the key <i>k</i>′ passes through the same layer and picks up a part of <i>v</i>. For keys of length one this part is the cosine of the angle between them.</p>
+    <h2 id="h-keys">Key alignment and interference</h2>
+    <p>An edit inserts a key–value pair (<i>k</i>, <i>v</i>): it adds the matrix <i>v k</i><sup>T</sup> to the layer. A second fact with the key <i>k</i>′ passes through the same layer and receives a part of <i>v</i>. For keys of length one, this part is the cosine of the angle between them.</p>
     <p class="formula">(<i>v k</i><sup>T</sup>) <i>k</i>′ = <i>v</i> (<i>k</i> · <i>k</i>′) = <i>v</i> cos θ</p>
     <div class="set"><label for="angle">Angle θ between the keys</label><output id="angleOut" for="angle">35°</output><input id="angle" type="range" min="0" max="180" step="1" value="35"></div>
     <dl class="bars"><div><dt>Written for the first fact</dt><dd><i style="--w:1"></i></dd></div><div><dt>Arrives at the second fact</dt><dd><i id="arrives" style="--w:.82"></i></dd></div></dl>
     <p id="share" aria-live="polite">cos 35° = 0.82: the second fact receives 82 % of the change meant for the first.</p>
-    <p class="small">Computed from the formula above, not data. Drag the key <i>k</i>′ or use the slider. The chart asks in which layers this simple rule still predicts the damage, and at which group size it fails. It needs no trained probe and no held-out fit.</p>
+    <p class="small">Computed from the formula above. Drag the key <i>k</i>′ or use the slider. The map shows in which layers, and up to which group size, this rule predicts the measured interference. It needs no trained probe and no held-out fit.</p>
   </div>
 </section>
 
 <section class="how" aria-labelledby="h-how">
-  <h2 id="h-how">How one cell is measured</h2>
-  <ol><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M8 14h36v36H8zM8 26h36M8 38h36M20 14v36M32 14v36"/><path class="ink" d="M56 32h12M62 26v12"/><path class="mag" d="M80 14v36M90 14h34"/></svg><h3>Edit</h3><p>ROME, MEMIT or AlphaEdit writes one fact into a layer as a rank-one update.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M20 52 72 40"/><path class="mag" d="M20 52 60 12"/><path class="ink" d="M44 47A26 26 0 0 0 38.5 33.5"/></svg><h3>Read the geometry</h3><p>The subject key <i>k</i> and the residual <i>v</i> of each edit give two scores in closed form: the cosine of two keys and the product of the residual norms.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="mag" d="M10 16h26M10 16v32M54 16h26M54 16v32M98 16h26M98 16v32"/><path class="ink" d="M38 34h10M43 29v10M82 34h10M87 29v10"/></svg><h3>Add</h3><p>Independent updates are summed in groups of 2, 3, 5, 10, 20, 50 or 100 edits.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M8 32h124"/><path class="ink bold" d="M28 32v22M52 32v12M100 32v18"/><path class="mag bold" d="M76 32V14M122 32v-9"/></svg><h3>Measure the drop</h3><p>How far does the target logit of one fact change when another edit is installed as well? A positive drop is damage. Below zero the other edit helps.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M8 44h124M20 38v12M48 38v12M104 38v12M132 38v12"/><path class="ink" d="M84 8v36" stroke-dasharray="1 6"/><path class="low bold" d="M30 44v-8M58 44V28M68 44V32"/><path class="hi bold" d="M98 44V24M110 44V16M122 44V20"/></svg><h3>Screen by gain</h3><p>Gain is the median size of the drop divided by the relative dose. The cut at 8 splits the cells into two regimes.</p></li></ol>
-  <p class="wide">First the edits are installed and their keys, values and residuals stored. Then random groups are merged and the drops recorded. The scripts rebuild the operating curves on a CPU from the stored arrays; the model weights are not needed for that.</p>
-  <p class="go"><a href="measurements/">Five plots and the table of all values</a><a href="methods/">Rebuild the numbers from the archive</a><a href="https://github.com/PeterPonyu/edit-federation-map">Source</a><a href="https://doi.org/10.5281/zenodo.21405273">Zenodo archive</a></p>
+  <h2 id="h-how">Measurement of one cell</h2>
+  <ol><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M8 14h36v36H8zM8 26h36M8 38h36M20 14v36M32 14v36"/><path class="ink" d="M56 32h12M62 26v12"/><path class="mag" d="M80 14v36M90 14h34"/></svg><h3>Edit</h3><p>ROME, MEMIT or AlphaEdit writes one fact into a layer as a rank-one update.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M20 52 72 40"/><path class="mag" d="M20 52 60 12"/><path class="ink" d="M44 47A26 26 0 0 0 38.5 33.5"/></svg><h3>Compute the geometry</h3><p>The subject key <i>k</i> and the residual <i>v</i> of each edit give two scores in closed form: the cosine of two keys and the product of the residual norms.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="mag" d="M10 16h26M10 16v32M54 16h26M54 16v32M98 16h26M98 16v32"/><path class="ink" d="M38 34h10M43 29v10M82 34h10M87 29v10"/></svg><h3>Add</h3><p>Independent updates are summed in groups of 2, 3, 5, 10, 20, 50 or 100 edits.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M8 32h124"/><path class="ink bold" d="M28 32v22M52 32v12M100 32v18"/><path class="mag bold" d="M76 32V14M122 32v-9"/></svg><h3>Measure the drop</h3><p>Change of the target logit of one fact when another edit is also installed. Positive: damage. Negative: the other edit helps.</p></li><li><svg viewBox="0 0 140 64" aria-hidden="true"><path class="ink" d="M8 44h124M20 38v12M48 38v12M104 38v12M132 38v12"/><path class="ink" d="M84 8v36" stroke-dasharray="1 6"/><path class="low bold" d="M30 44v-8M58 44V28M68 44V32"/><path class="hi bold" d="M98 44V24M110 44V16M122 44V20"/></svg><h3>Screen by gain</h3><p>Gain is the median size of the drop divided by the relative dose. A threshold of 8 separates the two regimes.</p></li></ol>
+  <p class="wide">The edits are installed and their keys, values and residuals stored; random groups are then merged and the drops recorded. The scripts rebuild the operating curves from the stored arrays on a CPU, without the model weights.</p>
+  <p class="go"><a href="measurements/">Plots and table of all values</a><a href="methods/">Protocol and reproduction</a><a href="https://github.com/PeterPonyu/edit-federation-map">Source</a><a href="https://doi.org/10.5281/zenodo.21405273">Zenodo archive</a></p>
 </section>
 </main>
 <footer class="foot"><p><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://github.com/PeterPonyu/edit-federation-map">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.21405273">Archive on Zenodo</a><a href="https://github.com/PeterPonyu/edit-federation-map/tree/site-2026-12">Earlier version of this site</a></p></footer>

@@ -16,9 +16,9 @@
     const where = `${r.name}, layer ${r.layer}`, side = r.hi ? 'above' : 'below'; let head, big, cls = '', text;
     if (c < 4) {
       const v = r.v[c]; head = `${where}, ${G[c]} edits merged`; big = `<i>ρ</i> = ${say(v)}`; cls = td.classList[0];
-      text = v < -FLOOR ? 'Below zero: here closer keys go with smaller drops, so the angle points the other way.' : v < 0 ? 'Close to zero: here the angle says little about the damage.' : v < FLOOR ? 'Below the floor of 0.15: here the angle says little about the damage.' : 'Above the floor of 0.15: here closer keys go with larger drops, so the angle warns of damage.';
+      text = v < -FLOOR ? 'Negative: closer keys go with smaller drops.' : v < 0 ? 'Close to zero: key similarity carries little information about the drop.' : v < FLOOR ? 'Below the threshold of 0.15.' : 'Above the threshold of 0.15: closer keys go with larger drops.';
       if (v === FLOOR) text = text.replace('Above', 'At');
-    } else if (c === 4) { head = `${where}, gain`; big = $('span', td).textContent; text = `The median size of the drop, divided by the relative dose. This cell lies ${side} the cut at 8; ${say(r.frac * 100, 1)} % of its drops are below zero.`; }
+    } else if (c === 4) { head = `${where}, gain`; big = $('span', td).textContent; text = `The median size of the drop, divided by the relative dose. This cell lies ${side} the threshold of 8; ${say(r.frac * 100, 1)} % of its drops are below zero.`; }
     else { head = `${where}, share below zero`; big = $('span', td).textContent; text = `In ${say(r.frac * 100, 1)} % of the merges the other edit raised the target logit instead of lowering it.`; }
     read.innerHTML = `<p class="at">${head}</p><p class="rho ${cls}">${big}</p><p>${text}</p>`;
   }
