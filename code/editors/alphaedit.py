@@ -1,6 +1,6 @@
 """alphaedit.py — native AlphaEdit-style editor (null-space projected ROME).
 
-Used by a companion mechanism-level study (under review) as a causal test editor and
+Used as a causal test editor and
 for geometry-gated routing. AlphaEdit (Fang et al., ICLR 2025) applies the ROME rank-one update
 but projects it into the NULL SPACE of the preserved-knowledge key covariance
 C_K = K_p^T K_p, so the edit barely disturbs facts whose keys live in C_K's
